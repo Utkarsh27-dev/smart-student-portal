@@ -1,0 +1,187 @@
+/* ========================= */
+/* NOISE OVERLAY */
+/* ========================= */
+
+.noise{
+  position:fixed;
+
+  width:100%;
+  height:100%;
+
+  background-image:
+  url("https://grainy-gradients.vercel.app/noise.svg");
+
+  opacity:0.05;
+
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ========================= */
+/* SPOTLIGHT */
+/* ========================= */
+
+.spotlight{
+  position:fixed;
+
+  width:500px;
+  height:500px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(circle,
+  rgba(139,168,255,0.15),
+  transparent 70%);
+
+  pointer-events:none;
+
+  z-index:0;
+
+  transform:
+  translate(-50%,-50%);
+}
+
+/* ========================= */
+/* FLOATING */
+/* ========================= */
+
+.float-card{
+  animation:
+  floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+}
+
+/* ========================= */
+/* GLOW */
+/* ========================= */
+
+.glow-hover{
+  transition:0.5s;
+}
+
+.glow-hover:hover{
+
+  box-shadow:
+  0 0 20px rgba(139,168,255,0.35),
+  0 0 50px rgba(139,168,255,0.2);
+
+}
+
+/* ========================= */
+/* MAGNETIC BUTTON */
+/* ========================= */
+
+.magnetic{
+  transition:
+  transform 0.2s ease;
+}
+
+/* ========================= */
+/* REVEAL */
+/* ========================= */
+
+.reveal{
+  opacity:0;
+  transform:translateY(80px);
+}
+
+/* ========================= */
+/* GRADIENT BORDER */
+/* ========================= */
+
+.gradient-border{
+  position:relative;
+}
+
+.gradient-border::before{
+
+  content:"";
+
+  position:absolute;
+  inset:-1px;
+
+  border-radius:inherit;
+
+  background:
+  linear-gradient(
+  135deg,
+  rgba(139,168,255,0.7),
+  transparent,
+  rgba(255,255,255,0.2));
+
+  z-index:-1;
+
+}
+
+/* ========================= */
+/* SHIMMER */
+/* ========================= */
+
+.shimmer{
+  position:relative;
+  overflow:hidden;
+}
+
+.shimmer::after{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-150%;
+
+  width:120%;
+  height:100%;
+
+  background:
+  linear-gradient(
+  90deg,
+  transparent,
+  rgba(255,255,255,0.15),
+  transparent);
+
+  animation:
+  shimmer 3s infinite;
+}
+
+@keyframes shimmer{
+
+  100%{
+    left:150%;
+  }
+
+}
+
+/* ========================= */
+/* DEPTH */
+/* ========================= */
+
+.depth{
+  transform-style:preserve-3d;
+  perspective:1200px;
+}
+
+/* ========================= */
+/* HOVER SCALE */
+/* ========================= */
+
+.scale-hover{
+  transition:0.5s;
+}
+
+.scale-hover:hover{
+  transform:scale(1.03);
+}

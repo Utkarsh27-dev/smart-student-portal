@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Productivity Dashboard</title>
+
+  <!-- CSS -->
+
+  <link rel="stylesheet"
+    href="css/style.css">
+
+  <!-- FONT AWESOME -->
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS -->
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+    rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- PAGE TRANSITION -->
+
+  <div class="page-transition"></div>
+
+  <!-- GRADIENT ORBS -->
+
+  <div class="gradient-orb orb1"></div>
+
+  <div class="gradient-orb orb2"></div>
+
+  <div class="gradient-orb orb3"></div>
+
+  <!-- VIDEO -->
+
+  <video autoplay muted loop
+    class="bg-video">
+
+    <source src="assets/video/bg.mp4"
+      type="video/mp4">
+
+  </video>
+
+  <div class="overlay"></div>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar glass">
+
+    <div class="logo">
+      UTTU.
+    </div>
+
+    <ul class="nav-links">
+
+      <li><a href="index.html">
+        Home
+      </a></li>
+
+      <li><a href="portfolio.html">
+        Portfolio
+      </a></li>
+
+      <li><a href="todo.html">
+        To-Do
+      </a></li>
+
+      <li><a href="quiz.html">
+        Quiz
+      </a></li>
+
+      <li><a href="shop.html">
+        Shop
+      </a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="dashboard-hero">
+
+    <div class="dashboard-title"
+      data-aos="fade-right">
+
+      <span>/03</span>
+
+      <h1>
+
+        Productivity <br>
+        Dashboard
+
+      </h1>
+
+      <p>
+
+        Organize tasks, track progress
+        and improve workflow with a
+        futuristic dashboard experience.
+
+      </p>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card glass"
+        data-aos="zoom-in">
+
+        <h2 id="taskCount">
+          0
+        </h2>
+
+        <p>Total Tasks</p>
+
+      </div>
+
+      <div class="stat-card glass"
+        data-aos="zoom-in">
+
+        <h2 id="completedCount">
+          0
+        </h2>
+
+        <p>Completed</p>
+
+      </div>
+
+      <div class="stat-card glass"
+        data-aos="zoom-in">
+
+        <h2 id="productivityScore">
+  0%
+</h2>
+
+        <p>Productivity</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+
+  <section class="dashboard-container">
+
+    <!-- LEFT -->
+
+    <div class="task-panel glass"
+      data-aos="fade-up">
+
+      <div class="panel-header">
+
+        <h2>
+
+          Smart Task Manager
+
+        </h2>
+
+      </div>
+
+      <!-- INPUT -->
+
+      <div class="task-input-box">
+
+        <input type="text"
+          id="taskInput"
+          placeholder="Add new task...">
+
+        <select id="priority">
+
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+
+        </select>
+
+        <button onclick="addTask()">
+
+          Add
+
+        </button>
+
+      </div>
+
+      <!-- TASKS -->
+
+      <ul id="taskList"></ul>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="analytics-panel">
+
+      <!-- PRODUCTIVITY -->
+
+      <div class="analytics-card glass"
+        data-aos="fade-left">
+
+        <h2>
+
+          Daily Progress
+
+        </h2>
+
+        <div class="progress-circle">
+
+          <svg>
+
+            <circle cx="90"
+              cy="90"
+              r="70"></circle>
+
+            <circle cx="90"
+              cy="90"
+              r="70"
+              class="progress"></circle>
+
+          </svg>
+
+          <div class="progress-text"
+id="progressText">
+
+  0%
+
+</div>
+
+        </div>
+
+      </div>
+
+      <!-- CALENDAR -->
+
+      <div class="analytics-card glass"
+        data-aos="fade-left">
+
+        <h2>
+
+          Schedule
+
+        </h2>
+
+        <div class="calendar-box">
+
+          <div class="calendar-item">
+
+            <span>09:00</span>
+
+            <p>UI Design Session</p>
+
+          </div>
+
+          <div class="calendar-item">
+
+            <span>12:30</span>
+
+            <p>Project Review</p>
+
+          </div>
+
+          <div class="calendar-item">
+
+            <span>18:00</span>
+
+            <p>AI Research</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+
+      © 2026 Smart Student Portal
+
+    </p>
+
+  </footer>
+
+  <!-- JS -->
+
+  <script src="js/todo.js"></script>
+
+  <!-- AOS -->
+
+  <script
+    src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    AOS.init({
+      duration:1200,
+      once:false
+    });
+
+  </script>
+<!-- GSAP -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- SCROLLTRIGGER -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- VANILLA TILT -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+</body>
+</html>

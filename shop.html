@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Luxury Store</title>
+
+  <!-- CSS -->
+
+  <link rel="stylesheet"
+    href="css/style.css">
+
+  <!-- FONT AWESOME -->
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS -->
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+    rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- PAGE TRANSITION -->
+
+  <div class="page-transition"></div>
+
+  <!-- GRADIENT ORBS -->
+
+  <div class="gradient-orb orb1"></div>
+
+  <div class="gradient-orb orb2"></div>
+
+  <div class="gradient-orb orb3"></div>
+
+  <!-- VIDEO -->
+
+  <video autoplay muted loop
+    class="bg-video">
+
+    <source src="assets/video/bg.mp4"
+      type="video/mp4">
+
+  </video>
+
+  <div class="overlay"></div>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar glass">
+
+    <div class="logo">
+      UTTU.
+    </div>
+
+    <ul class="nav-links">
+
+      <li><a href="index.html">
+        Home
+      </a></li>
+
+      <li><a href="portfolio.html">
+        Portfolio
+      </a></li>
+
+      <li><a href="todo.html">
+        To-Do
+      </a></li>
+
+      <li><a href="quiz.html">
+        Quiz
+      </a></li>
+
+      <li><a href="shop.html">
+        Shop
+      </a></li>
+
+    </ul>
+
+    <!-- CART -->
+
+    <div class="cart-btn"
+      onclick="toggleCart()">
+
+      <i class="fa-solid fa-cart-shopping"></i>
+
+      <span id="cartCount">
+        0
+      </span>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="shop-hero">
+
+    <div class="shop-title"
+      data-aos="fade-right">
+
+      <span>/05</span>
+
+      <h1>
+
+        Tech Store
+
+      </h1>
+
+      <p>
+
+        Explore premium products
+        with cinematic shopping experience.
+
+      </p>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-box glass"
+      data-aos="fade-left">
+
+      <i class="fa-solid fa-search"></i>
+
+      <input type="text"
+        id="searchInput"
+        placeholder="Search products...">
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <section class="products-section">
+
+    <div class="products-grid"
+      id="productsGrid">
+
+      <!-- PRODUCT -->
+
+      <div class="product-card glass"
+        data-name="Headphones"
+        data-aos="zoom-in">
+
+        <img src="https://picsum.photos/500?1">
+
+        <div class="product-info">
+
+          <h2>
+            Air Pro X
+          </h2>
+
+          <p>
+
+            Premium futuristic audio experience.
+
+          </p>
+
+          <div class="product-bottom">
+
+            <span>$199</span>
+
+            <button onclick="addToCart('Air Pro X',199)">
+
+              Add
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUCT -->
+
+      <div class="product-card glass"
+        data-name="Laptop"
+        data-aos="zoom-in">
+
+        <img src="https://picsum.photos/500?2">
+
+        <div class="product-info">
+
+          <h2>
+            VisionBook
+
+          </h2>
+
+          <p>
+
+            Ultra luxury AI powered laptop.
+
+          </p>
+
+          <div class="product-bottom">
+
+            <span>$1499</span>
+
+            <button onclick="addToCart('VisionBook',1499)">
+
+              Add
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUCT -->
+
+      <div class="product-card glass"
+        data-name="Watch"
+        data-aos="zoom-in">
+
+        <img src="https://picsum.photos/500?3">
+
+        <div class="product-info">
+
+          <h2>
+
+            Nova Watch
+
+          </h2>
+
+          <p>
+
+            Smart futuristic wearable device.
+
+          </p>
+
+          <div class="product-bottom">
+
+            <span>$399</span>
+
+            <button onclick="addToCart('Nova Watch',399)">
+
+              Add
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUCT -->
+
+      <div class="product-card glass"
+        data-name="Robot"
+        data-aos="zoom-in">
+
+        <img src="https://picsum.photos/500?4">
+
+        <div class="product-info">
+
+          <h2>
+
+            AI Assistant Bot
+
+          </h2>
+
+          <p>
+
+            Interactive AI companion robot.
+
+          </p>
+
+          <div class="product-bottom">
+
+            <span>$999</span>
+
+            <button onclick="addToCart('AI Assistant Bot',999)">
+
+              Add
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CART SIDEBAR -->
+
+  <div class="cart-sidebar glass"
+    id="cartSidebar">
+
+    <div class="cart-header">
+
+      <h2>
+
+        Shopping Cart
+
+      </h2>
+
+      <button onclick="toggleCart()">
+
+        ✕
+
+      </button>
+
+    </div>
+
+    <div class="cart-items"
+      id="cartItems">
+
+    </div>
+
+    <div class="cart-footer">
+
+      <h3>
+
+        Total:
+        $<span id="totalPrice">
+          0
+        </span>
+
+      </h3>
+
+      <button class="checkout-btn">
+
+        Checkout
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+
+      © 2026 Smart Student Portal
+
+    </p>
+
+  </footer>
+
+  <!-- JS -->
+
+  <script src="js/shop.js"></script>
+
+  <!-- AOS -->
+
+  <script
+    src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    AOS.init({
+      duration:1200,
+      once:false
+    });
+
+  </script>
+<!-- GSAP -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- SCROLLTRIGGER -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- VANILLA TILT -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+</body>
+</html>
